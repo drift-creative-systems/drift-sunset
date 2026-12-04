@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- The expiry sweep and the Overview queries no longer pass `suppress_filters => true` to `get_posts()`, which is already its default. No change in behaviour; Plugin Check reports nothing.
+
 ## [1.0.0] - 2026-11-02
 
 First release as **Drift: Sunset**, a free WordPress.org plugin by Drift Creative Systems. Based on Bonsai Post Expiry 1.2.1, which carries on separately for Bonsai client sites. There is no data migration between the two.
