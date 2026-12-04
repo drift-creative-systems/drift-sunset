@@ -337,13 +337,12 @@ final class Drift_Sunset_Expiry {
 	public static function sweep() {
 		$ids = get_posts(
 			array(
-				'post_type'        => self::post_types(),
-				'post_status'      => self::EXPIRABLE,
-				'posts_per_page'   => 100,
-				'fields'           => 'ids',
-				'no_found_rows'    => true,
-				'suppress_filters' => true,
-				'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Hourly cron only.
+				'post_type'      => self::post_types(),
+				'post_status'    => self::EXPIRABLE,
+				'posts_per_page' => 100,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Hourly cron only.
 					array(
 						'key'     => self::META,
 						'value'   => time(),
@@ -395,14 +394,13 @@ final class Drift_Sunset_Expiry {
 	private static function query_by_meta( $key, $order, $limit ) {
 		return get_posts(
 			array(
-				'post_type'        => self::post_types(),
-				'post_status'      => 'any',
-				'posts_per_page'   => absint( $limit ),
-				'no_found_rows'    => true,
-				'suppress_filters' => true,
-				'meta_key'         => $key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Admin overview only.
-				'orderby'          => 'meta_value_num',
-				'order'            => 'DESC' === $order ? 'DESC' : 'ASC',
+				'post_type'      => self::post_types(),
+				'post_status'    => 'any',
+				'posts_per_page' => absint( $limit ),
+				'no_found_rows'  => true,
+				'meta_key'       => $key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Admin overview only.
+				'orderby'        => 'meta_value_num',
+				'order'          => 'DESC' === $order ? 'DESC' : 'ASC',
 			)
 		);
 	}
