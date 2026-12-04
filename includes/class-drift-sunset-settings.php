@@ -128,9 +128,11 @@ final class Drift_Sunset_Settings {
 		return array_values( array_filter( array_map( 'absint', $ids ) ) );
 	}
 
-	/* -------------------------------------------------------------------------
+	/*
+	 * -------------------------------------------------------------------------
 	 * Settings tab
-	 * ---------------------------------------------------------------------- */
+	 * -------------------------------------------------------------------------
+	 */
 
 	/**
 	 * Print the Settings tab. Drift_Sunset_Admin prints the page shell and
@@ -200,15 +202,15 @@ final class Drift_Sunset_Settings {
 	/**
 	 * Print category checkboxes, children indented under their parents.
 	 *
-	 * @param WP_Term[] $terms    All categories.
-	 * @param int[]     $selected Ticked term IDs.
-	 * @param int       $parent   Parent term ID for this level.
-	 * @param int       $depth    Nesting depth.
+	 * @param WP_Term[] $terms     All categories.
+	 * @param int[]     $selected  Ticked term IDs.
+	 * @param int       $parent_id Parent term ID for this level.
+	 * @param int       $depth     Nesting depth.
 	 * @return void
 	 */
-	private static function render_checklist( $terms, $selected, $parent = 0, $depth = 0 ) {
+	private static function render_checklist( $terms, $selected, $parent_id = 0, $depth = 0 ) {
 		foreach ( $terms as $term ) {
-			if ( (int) $term->parent !== (int) $parent ) {
+			if ( (int) $term->parent !== (int) $parent_id ) {
 				continue;
 			}
 			?>

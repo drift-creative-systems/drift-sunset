@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format is based on 
 ## [Unreleased]
 
 ### Changed
+- PHPCS clean: section divider comments follow the block comment format, and `render_checklist()`'s `$parent` parameter (a reserved word) is now `$parent_id`. No change in behaviour.
 - The expiry sweep and the Overview queries no longer pass `suppress_filters => true` to `get_posts()`, which is already its default. No change in behaviour; Plugin Check reports nothing.
 
 ## [1.0.0] - 2026-11-02
